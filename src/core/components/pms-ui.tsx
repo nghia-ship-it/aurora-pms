@@ -48,20 +48,20 @@ export function KpiCard({
   accentClassName = "bg-primary/10 text-primary",
 }: KpiCardProps) {
   return (
-    <div className="rounded-xl border bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.03)]">
+    <div className="rounded-2xl border border-border/80 bg-card p-4 shadow-[0_2px_8px_rgb(15_23_42/0.04)] transition-shadow hover:shadow-[0_4px_16px_rgb(15_23_42/0.07)]">
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="text-xs font-medium text-muted-foreground">{title}</p>
-          <p className="mt-1.5 truncate text-xl font-semibold tracking-tight">
+          <p className="mt-1.5 text-xl font-bold tracking-tight tabular-nums">
             {value}
           </p>
           {subtitle && (
-            <p className="mt-1 truncate text-xs text-muted-foreground">
+            <p className="mt-1 text-xs leading-snug text-muted-foreground">
               {subtitle}
             </p>
           )}
         </div>
-        <span className={cn("shrink-0 rounded-lg p-2.5", accentClassName)}>
+        <span className={cn("shrink-0 rounded-xl p-2.5", accentClassName)}>
           {icon}
         </span>
       </div>

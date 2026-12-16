@@ -23,43 +23,44 @@ export function RoomCard({ item, onSelect }: RoomCardProps) {
       onClick={() => onSelect(room.id)}
       aria-label={`Phòng ${room.number} - ${meta.label}`}
       className={cn(
-        "flex w-full flex-col justify-between rounded-xl border p-3.5 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+        "group flex h-full w-full flex-col justify-between rounded-2xl border p-4 text-left shadow-[0_1px_3px_rgb(15_23_42/0.04)] transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
         meta.cardClass
       )}
     >
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="text-lg font-bold tracking-tight">
-              P.{room.number}
-            </span>
-            <span className="rounded bg-background/80 px-1.5 py-0.5 text-[1.1rem] font-medium text-muted-foreground">
-              {ROOM_TYPE_LABELS[room.type]}
-            </span>
-          </div>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {formatCurrency(room.baseRate)} / đêm · {room.capacity} khách
-          </p>
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-lg font-bold tracking-tight text-foreground">
+            P.{room.number}
+          </span>
+          <StatusBadge
+            label={meta.label}
+            className={meta.badgeClass}
+            dotClassName={meta.dotClass}
+          />
         </div>
-        <StatusBadge
-          label={meta.label}
-          className={meta.badgeClass}
-          dotClassName={meta.dotClass}
-        />
+
+        <div className="mt-2 flex items-center justify-between gap-2 text-xs">
+          <span className="rounded-md bg-background/90 px-2 py-0.5 font-medium text-foreground/80 ring-1 ring-border/60">
+            {ROOM_TYPE_LABELS[room.type]}
+          </span>
+          <span className="font-medium text-muted-foreground tabular-nums">
+            {formatCurrency(room.baseRate)}/đêm
+          </span>
+        </div>
       </div>
 
-      <div className="mt-3 border-t border-border/60 pt-2.5 text-xs">
+      <div className="mt-3.5 border-t border-border/60 pt-2.5 text-xs">
         {reservation ? (
           <div className="space-y-1">
-            <div className="flex items-center gap-1.5 font-medium text-foreground">
+            <div className="flex items-center gap-1.5 font-semibold text-foreground">
               <User className="size-3.5 shrink-0 text-rose-600 dark:text-rose-400" />
               <span className="truncate">{reservation.guestName}</span>
             </div>
-            <div className="flex items-center justify-between text-muted-foreground">
-              <span>Trả: {reservation.checkOutDate}</span>
+            <div className="flex items-center justify-between gap-2 text-muted-foreground">
+              <span className="truncate">Trả: {reservation.checkOutDate}</span>
               {unsettledTotal > 0 && (
-                <span className="font-medium text-primary">
-                  +{formatCurrency(unsettledTotal)} DV
+                <span className="shrink-0 font-semibold text-primary tabular-nums">
+                  +{formatCurrency(unsettledTotal)}
                 </span>
               )}
             </div>
@@ -73,7 +74,7 @@ export function RoomCard({ item, onSelect }: RoomCardProps) {
           <div className="flex items-center gap-1.5 text-muted-foreground">
             <BedDouble className="size-3.5 shrink-0" />
             <span className="truncate">
-              {room.note || room.amenities.slice(0, 2).join(" · ")}
+              {room.note || `${room.capacity} khách · ${room.amenities.slice(0, 2).join(", ")}`}
             </span>
           </div>
         )}

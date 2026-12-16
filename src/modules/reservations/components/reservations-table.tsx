@@ -23,8 +23,8 @@ export function ReservationsTable({
   onCancel,
 }: ReservationsTableProps) {
   return (
-    <div className="overflow-x-auto rounded-xl border bg-card">
-      <table className="w-full min-w-[920px] text-left text-sm">
+    <div className="overflow-x-auto rounded-2xl border border-border/80 bg-card shadow-[0_2px_8px_rgb(15_23_42/0.04)]">
+      <table className="w-full min-w-[760px] text-left text-sm">
         <thead className="border-b bg-muted/50 text-xs text-muted-foreground">
           <tr>
             <th className="px-4 py-3 font-medium">Mã & Phòng</th>

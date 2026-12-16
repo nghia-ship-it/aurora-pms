@@ -17,6 +17,20 @@
   --text-2xl: 2.4rem;
   --text-3xl: 3rem;
   --text-4xl: 3.6rem;
+  /* Scale Tailwind v4 container tokens to match html { font-size: 62.5% } (1rem = 10px). */
+  --container-3xs: 25.6rem;
+  --container-2xs: 28.8rem;
+  --container-xs: 32rem;
+  --container-sm: 38.4rem;
+  --container-md: 44.8rem;
+  --container-lg: 51.2rem;
+  --container-xl: 57.6rem;
+  --container-2xl: 67.2rem;
+  --container-3xl: 76.8rem;
+  --container-4xl: 89.6rem;
+  --container-5xl: 102.4rem;
+  --container-6xl: 115.2rem;
+  --container-7xl: 144rem;
 
   --font-heading: var(--font-sans);
   --font-sans: "Inter Variable", sans-serif;

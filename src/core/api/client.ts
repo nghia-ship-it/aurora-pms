@@ -14,7 +14,7 @@ export async function request(
   path: string,
   options: RequestInit = {}
 ): Promise<unknown> {
-  const timeout = AbortSignal.timeout(15000)
+  const timeout = AbortSignal.timeout(60000)
   const headers = new Headers(options.headers)
   headers.set("Accept", "application/json")
   if (options.body) headers.set("Content-Type", "application/json")

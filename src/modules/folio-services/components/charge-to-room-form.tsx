@@ -66,7 +66,7 @@ export function ChargeToRoomForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.03)]"
+      className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_2px_8px_rgb(15_23_42/0.04)]"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-base font-semibold">

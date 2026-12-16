@@ -46,7 +46,7 @@ export default function AnalyticsPage({ title }: ModulePageProps) {
     stats.totalRevenue > 0 ? 100 - roomRevShare : 0
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-6 lg:px-6">
+    <section className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="mb-1.5 text-xs font-semibold tracking-widest text-primary uppercase">
@@ -102,7 +102,7 @@ export default function AnalyticsPage({ title }: ModulePageProps) {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <div className="rounded-xl border bg-card p-5">
+        <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_2px_8px_rgb(15_23_42/0.04)]">
           <h2 className="text-base font-semibold">
             Công suất lấp đầy theo hạng phòng
           </h2>
@@ -129,7 +129,7 @@ export default function AnalyticsPage({ title }: ModulePageProps) {
           </div>
         </div>
 
-        <div className="rounded-xl border bg-card p-5">
+        <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_2px_8px_rgb(15_23_42/0.04)]">
           <h2 className="text-base font-semibold">
             Cơ cấu doanh thu Dịch vụ phụ trợ
           </h2>
@@ -157,7 +157,7 @@ export default function AnalyticsPage({ title }: ModulePageProps) {
           </div>
         </div>
 
-        <div className="rounded-xl border bg-card p-5">
+        <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_2px_8px_rgb(15_23_42/0.04)]">
           <h2 className="text-base font-semibold">
             Kênh đặt phòng (Booking Sources)
           </h2>
@@ -179,7 +179,7 @@ export default function AnalyticsPage({ title }: ModulePageProps) {
           </div>
         </div>
 
-        <div className="rounded-xl border bg-card p-5">
+        <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-[0_2px_8px_rgb(15_23_42/0.04)]">
           <h2 className="text-base font-semibold">
             Top phòng đóng góp doanh thu cao nhất
           </h2>

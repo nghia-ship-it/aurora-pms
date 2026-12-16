@@ -83,7 +83,7 @@ export default function ReservationsPage({ title }: ModulePageProps) {
   }
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-6 lg:px-6">
+    <section className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="mb-1.5 text-xs font-semibold tracking-widest text-primary uppercase">
@@ -138,7 +138,7 @@ export default function ReservationsPage({ title }: ModulePageProps) {
         />
       </div>
 
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-3.5">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/80 bg-card p-4 shadow-[0_1px_4px_rgb(15_23_42/0.03)]">
         <div className="flex flex-wrap gap-1.5">
           {STATUS_TABS.map((tab) => (
             <button

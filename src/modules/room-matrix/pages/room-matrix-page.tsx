@@ -53,7 +53,7 @@ export default function RoomMatrixPage({ title }: ModulePageProps) {
     : null
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-6 lg:px-6">
+    <section className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="mb-1.5 text-xs font-semibold tracking-widest text-primary uppercase">
@@ -133,7 +133,7 @@ export default function RoomMatrixPage({ title }: ModulePageProps) {
         />
       </div>
 
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-3.5">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/80 bg-card p-4 shadow-[0_1px_4px_rgb(15_23_42/0.03)]">
         <div className="flex flex-wrap items-center gap-2">
           {(Object.keys(ROOM_STATUS_META) as RoomStatus[]).map((key) => {
             const meta = ROOM_STATUS_META[key]
@@ -228,7 +228,7 @@ export default function RoomMatrixPage({ title }: ModulePageProps) {
                   </span>
                 </h2>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                 {rooms.map((entry) => (
                   <RoomCard
                     key={entry.room.id}

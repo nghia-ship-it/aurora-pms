@@ -119,3 +119,56 @@ test("PMS mobile viewport has no horizontal overflow", async ({ page }) => {
   )
   expect(fitsViewport).toBe(true)
 })
+
+test("PMS desktop 1440px layout has wide container, zero card overlap, and zero table overflow", async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/pms/room-matrix")
+  await expect(
+    page.getByRole("button", { name: /Phòng 101/i })
+  ).toBeVisible()
+
+  const layoutCheck = await page.evaluate(() => {
+    const section = document.querySelector("main section")
+    const sectionWidth = section ? section.getBoundingClientRect().width : 0
+    const cards = Array.from(
+      document.querySelectorAll('button[aria-label^="Phòng "]')
+    )
+    const badgeOverflows = cards.filter((card) => {
+      const cardRect = card.getBoundingClientRect()
+      return Array.from(card.querySelectorAll("*")).some((child) => {
+        const rect = child.getBoundingClientRect()
+        return (
+          rect.right > cardRect.right + 1 || rect.left < cardRect.left - 1
+        )
+      })
+    }).length
+    return { sectionWidth, cardCount: cards.length, badgeOverflows }
+  })
+
+  expect(layoutCheck.sectionWidth).toBeGreaterThan(1200)
+  expect(layoutCheck.cardCount).toBe(18)
+  expect(layoutCheck.badgeOverflows).toBe(0)
+  await page.screenshot({
+    path: testInfo.outputPath("desktop-room-matrix.png"),
+    fullPage: true,
+  })
+
+  for (const path of [
+    "/pms/reservations",
+    "/pms/housekeeping",
+    "/pms/folio-services",
+    "/pms/amenities",
+    "/pms/analytics",
+  ]) {
+    await page.goto(path)
+    await expect(page.locator("main h1")).toBeVisible()
+    const tableOverflow = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll("div.overflow-x-auto")).some(
+        (box) => box.scrollWidth > box.clientWidth + 1
+      )
+    })
+    expect(tableOverflow).toBe(false)
+  }
+})
